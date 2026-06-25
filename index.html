@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#3b82f6">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="配液计算器">
+    <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAvpUlEQVR4nO19C7tlVXVl/le+7i+fHZO0bWsnae20dudhEhNNt63tI23HDqKoyEMEIy8DIQICKliE8K5KXoIpHgoIhVikeIgQBAGL3FtV1L27v7XPGmuPNdaca+9TnHPPOffs9X3zg7p373PvrRpjzjHnnHPvX2nGM541Pr+y6G9gPONZ5BkJMJ61PiMBxrPWZyTAeNb6jAQYz1qfkQDjWeszEmA8a31GAoxnrc9IgPGs9RkJMJ61PiMBxrPWZyTAeNb6jAQYz1qfkQDjWeszEmA8a31GAsz5bIfYtmOLwrtme9E/wC4/IwFmcBjkCdRbTXNc4g2O40bQ5/Xe8HoFWRb9g++CMxLgBE4GdgX48aY5JnH0jRMPfS0QRYmB72k8010ZMAAADiUlEQVR3RgIMOMg4AnSGPADbAfc/yKOS4Lb2O1A+dBLugmvheviTyaGEYMJYZPBIEKURXysmSVaNBEtJAMPwQn6HiD2Dm4F9x9jG/m7MrW3FXIdr5NpYCXAyMiiR2CvSyCBC+NmsCiEhlBgWEbwTkmjRAJ2kllL8rdEfO4leM7kBiBLg4/aWNn+D+GGWcOPjniziwLUSJ3yvTIaMDEwE7hFYEnFLJQSIq1pKikgIIsa3kje2WiQQId6ie4GlEMGCLXBRpZgHmJvkN5sk8QC8Ao9hEnoE/K9QTPZvGeLXXmfjQz/FNXgtE8MgQ6oSaoWW/ZAni5ru61NC+FWBSZEIISSQKqGbYRsNXeMIVhYSpwtg1NEFbIOPpkm8lsCdBH0P+A8R2H++f0fg9+W4nK8J3w/KpUQMIUQmhVQKWT2CSaLVjXuyhq2IO5Pg5Z3nBZCEAU/HQD+lpnQdwhI9Gtl5q6JMSDIHAa9SLzCiCa5R8NvBYi/4v9MK7g/1ce+FiDc/I35X7l1GBH/6PYBMiFQ1lixSaeQRwfqYW9WLJHq1S4IghRbOAQCq3CGHKbdAnCQfg4Wj4H28AZPDagQ9+hrk5teKY7lPgJ+XC+K7BCm+zsc5wOPbM/7zLZNLme6HmwBDy1FCLMhj2yKPFpBIN2N+sWDL5NArPYIlyqGkGNJoZIQoWk2FBlgkCJLoACJxEL8bJLEjW9AlaDLA37JkMA/wb3XB/XXJ9shhCfjrkMvw61lREjnHdTw4DgAfN02Au9KA4B/v7+u+DBlE++9j9wH5eSCNZgnxkmCDBj2IACv50L2SFZos4ErBamRH4rCQvyQBPzXx5IBLLomEAHmGwGQ4w7xCE5QFmhwpFXuHzdJAkJQY6JYmBBtUEjSIJBo4Md4zyODd/ZIIue8ICTAJdUOzZGBYFbIJIEsJwZAkzSQFFJFvmd2kJZ1CcHLkYv/ULQNmoAA8/9FYYF/hAicQsLWhkWCIGmAPeS4PhhqSCSCLzhdwC/IEmqBZMgDkkCL5YhDCFEyyRuNcEHYkSgRr2bg3mNuHfvECN/MB76IHFY2lEFBD2bJfJgP5D80yy5BDNcSmRTDPQQwIbkCIVQyHJEBNVn2b0yRQLJHGHQCwV6DU2AUKVlKbAaYOAVWeWKZgSSCFxN1gSYKvIRUq0LM8ixB4+uQQAm6ZJOSrgli9okUKIJJkEL9UksAUC0KsoNkkuRVRMhwQL4jYqF1K9UEbM0nQ7mRkI//pxnN+jm+3BhBx0GppvqZfJNQR/QV+ADF6PFlJYAAAAAAAAAAElFTkSuQmCC">
+    <link rel="apple-touch-icon" href="data:image/png;base64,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AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB//3WZ+AAAAAD8/s8AAAAA/P8P+Vf/VCnYtDAAAAAASUVORK5CYII=">
+    <title>全能配液计算器</title>
+    <style>
+        :root {
+            --primary-color: #3b82f6;
+            --secondary-color: #10b981;
+            --element-color: #ea580c;
+            --tertiary-color: #8b5cf6;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-color: #334155;
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .tabs { display: flex; background-color: #f1f5f9; border-bottom: 1px solid var(--border-color); overflow-x: auto; }
+        .tab-btn { flex: 1; padding: 14px 4px; border: none; background: none; cursor: pointer; font-size: 0.95rem; font-weight: 600; color: #64748b; transition: all 0.2s; border-bottom: 3px solid transparent; white-space: nowrap; min-width: 80px; }
+        .tab-btn:hover { background-color: #e2e8f0; color: #1e293b; }
+        .tab-btn.active { background-color: var(--card-bg); color: var(--text-color); }
+        .tab-btn[data-target="liquid"].active { color: var(--primary-color); border-bottom-color: var(--primary-color); }
+        .tab-btn[data-target="solid"].active { color: var(--secondary-color); border-bottom-color: var(--secondary-color); }
+        .tab-btn[data-target="element"].active { color: var(--element-color); border-bottom-color: var(--element-color); }
+        .tab-btn[data-target="guide"].active { color: var(--tertiary-color); border-bottom-color: var(--tertiary-color); }
+
+        .tab-content { display: none; padding: 24px; animation: fadeIn 0.3s ease-out; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        .input-group { margin-bottom: 16px; }
+        label { display: block; font-size: 0.9rem; font-weight: 600; color: #475569; margin-bottom: 6px; }
+        .input-wrapper { display: flex; gap: 8px; }
+        input[type="number"], input[type="text"] { flex: 2; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 1rem; outline: none; transition: border-color 0.2s; box-sizing: border-box; }
+        input[type="number"]:focus { border-color: #94a3b8; box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.1); }
+        select { flex: 1; padding: 10px; border: 1px solid var(--border-color); border-radius: 8px; background-color: white; font-size: 0.9rem; min-width: 90px; outline: none; box-sizing: border-box; }
+
+        .btn { width: 100%; padding: 14px; color: white; border: none; border-radius: 10px; font-size: 1rem; font-weight: 600; cursor: pointer; margin-top: 10px; transition: transform 0.1s; box-sizing: border-box; }
+        .btn:active { transform: scale(0.98); }
+        .btn-blue { background-color: var(--primary-color); }
+        .btn-green { background-color: var(--secondary-color); }
+        .btn-orange { background-color: var(--element-color); }
+
+        .result-box { margin-top: 24px; padding: 20px; border-radius: 12px; display: none; }
+        .res-blue { background-color: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; }
+        .res-green { background-color: #ecfdf5; border: 1px solid #a7f3d0; color: #064e3b; }
+        .res-orange { background-color: #fff7ed; border: 1px solid #fed7aa; color: #9a3412; }
+
+        .result-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 1rem; }
+        .highlight { font-weight: 800; font-size: 1.1rem; }
+        .error-msg { color: #dc2626; background-color: #fef2f2; padding: 10px; border-radius: 8px; margin-top: 10px; text-align: center; display: none; font-size: 0.9rem; }
+
+        .source-toggle { display: flex; gap: 16px; margin-bottom: 16px; padding: 12px; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0; }
+        .radio-label { display: flex; align-items: center; gap: 6px; font-weight: normal; cursor: pointer; margin: 0; }
+        .liquid-panel { background-color: #f1f5f9; padding: 12px; border-radius: 8px; border: 1px dashed #cbd5e1; margin-bottom: 16px; }
+
+        table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 10px; }
+        th { text-align: left; background-color: #f1f5f9; padding: 8px; border-bottom: 2px solid #e2e8f0; }
+        td { padding: 8px; border-bottom: 1px solid #e2e8f0; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="tabs">
+        <button class="tab-btn" data-target="liquid" onclick="switchTab('liquid')">稀释</button>
+        <button class="tab-btn" data-target="solid" onclick="switchTab('solid')">固体配液</button>
+        <button class="tab-btn active" data-target="element" onclick="switchTab('element')">元素换算</button>
+        <button class="tab-btn" data-target="guide" onclick="switchTab('guide')">速查</button>
+    </div>
+
+    <div id="tab-liquid" class="tab-content">
+        <h2 style="color:var(--primary-color); margin-top:0;">常规溶液稀释</h2>
+        <div class="input-group">
+            <label>1. 原液浓度</label>
+            <div class="input-wrapper">
+                <input type="number" id="l_stockConc" placeholder="例如: 10">
+                <select id="l_stockUnit"><option value="M">M</option><option value="mM">mM</option><option value="mg/L">mg/L</option><option value="%">%</option></select>
+            </div>
+        </div>
+        <div class="input-group">
+            <label>2. 目标体积</label>
+            <div class="input-wrapper">
+                <input type="number" id="l_targetVol" placeholder="例如: 100">
+                <select id="l_targetVolUnit"><option value="1">L</option><option value="0.001" selected>mL</option></select>
+            </div>
+        </div>
+        <div class="input-group">
+            <label>3. 目标浓度</label>
+            <div class="input-wrapper">
+                <input type="number" id="l_targetConc" placeholder="例如: 1">
+                <select id="l_targetUnit"><option value="M">M</option><option value="mM">mM</option><option value="mg/L">mg/L</option><option value="%">%</option></select>
+            </div>
+        </div>
+        <button class="btn btn-blue" onclick="calcDilution()">计算方案</button>
+        <div id="l_error" class="error-msg"></div>
+        <div id="l_result" class="result-box res-blue">
+            <div class="result-row"><span>取原液:</span><span class="highlight" id="res_v1">--</span></div>
+            <div class="result-row"><span>加溶剂:</span><span class="highlight" id="res_solvent">--</span></div>
+        </div>
+    </div>
+
+    <div id="tab-solid" class="tab-content">
+        <h2 style="color:var(--secondary-color); margin-top:0;">固体直接配液</h2>
+        <div class="input-group">
+            <label>1. 目标浓度</label>
+            <div class="input-wrapper">
+                <input type="number" id="s_conc" placeholder="浓度值" oninput="checkMW()">
+                <select id="s_concUnit" onchange="checkMW()"><option value="M">M</option><option value="mM">mM</option><option value="mg/L">mg/L</option><option value="%">%</option></select>
+            </div>
+        </div>
+        <div id="mw_group" style="display:none; margin-bottom:16px;">
+            <label>溶质分子量 (MW)</label>
+            <input type="number" id="s_mw" placeholder="例如 NaCl 是 58.44" style="width:100%;">
+        </div>
+        <div class="input-group">
+            <label>2. 目标体积</label>
+            <div class="input-wrapper">
+                <input type="number" id="s_vol" placeholder="体积值">
+                <select id="s_volUnit"><option value="1">L</option><option value="0.001" selected>mL</option></select>
+            </div>
+        </div>
+        <button class="btn btn-green" onclick="calcSolid()">计算称量质量</button>
+        <div id="s_error" class="error-msg"></div>
+        <div id="s_result" class="result-box res-green">
+            <div class="result-row"><span>称取固体:</span><span class="highlight" id="res_mass">--</span></div>
+            <div class="result-row"><span>定容至:</span><span class="highlight" id="res_totalVol">--</span></div>
+        </div>
+    </div>
+
+    <div id="tab-element" class="tab-content active">
+        <h2 style="color:var(--element-color); margin-top:0;">特定元素/指标配制</h2>
+
+        <div class="source-toggle">
+            <label class="radio-label">
+                <input type="radio" name="e_source" value="solid" checked onchange="toggleESource()"> 称取干粉配制
+            </label>
+            <label class="radio-label">
+                <input type="radio" name="e_source" value="liquid" onchange="toggleESource()"> 用化合物原液稀释
+            </label>
+        </div>
+
+        <div class="input-group">
+            <label>1. 目标元素 (原子量)</label>
+            <div class="input-wrapper">
+                <select id="e_element" onchange="checkCustomElem()" style="flex: 2;">
+                    <option value="14.01">氮 (N) - 14.01</option>
+                    <option value="30.97">磷 (P) - 30.97</option>
+                    <option value="12.01">碳 (C) - 12.01</option>
+                    <option value="32.06">硫 (S) - 32.06</option>
+                    <option value="39.10">钾 (K) - 39.10</option>
+                    <option value="22.99">钠 (Na) - 22.99</option>
+                    <option value="40.08">钙 (Ca) - 40.08</option>
+                    <option value="24.31">镁 (Mg) - 24.31</option>
+                    <option value="55.85">铁 (Fe) - 55.85</option>
+                    <option value="custom">手动输入原子量...</option>
+                </select>
+            </div>
+            <input type="number" id="e_aw_custom" style="display:none; margin-top:8px; width:100%; box-sizing:border-box;" placeholder="输入目标元素原子量">
+        </div>
+
+        <div class="input-group">
+            <label>2. 目标元素浓度 (例如 N 浓度)</label>
+            <div class="input-wrapper">
+                <input type="number" id="e_targetConc" placeholder="例如: 0.5">
+                <select id="e_targetUnit">
+                    <option value="mg/L">mg/L (ppm)</option>
+                    <option value="g/L">g/L</option>
+                    <option value="ug/L">µg/L (ppb)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label>3. 目标溶液体积</label>
+            <div class="input-wrapper">
+                <input type="number" id="e_vol" placeholder="例如: 1">
+                <select id="e_volUnit"><option value="1" selected>L</option><option value="0.001">mL</option></select>
+            </div>
+        </div>
+
+        <div style="padding-top: 12px; border-top: 1px solid var(--border-color);">
+            <div class="input-group">
+                <label style="color:#0f172a">所用化合物 分子量</label>
+                <div class="input-wrapper">
+                    <input type="number" id="e_mw" placeholder="例如 NH4Cl 是 53.49">
+                </div>
+            </div>
+
+            <div id="e_liquid_panel" class="liquid-panel" style="display:none;">
+                <label style="color:#0f172a; margin-bottom:4px;">原液(化合物) 实际浓度</label>
+                <div style="font-size:0.8rem; color:#64748b; margin-bottom:8px;">例如: 瓶子上标的氯化铵浓度是 1.5 mg/L</div>
+                <div class="input-wrapper">
+                    <input type="number" id="e_stockConc" placeholder="例如: 1.5">
+                    <select id="e_stockUnit">
+                        <option value="mg/L">mg/L</option>
+                        <option value="g/L">g/L</option>
+                        <option value="M">M</option>
+                        <option value="mM">mM</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn btn-orange" onclick="calcElement()">计算配制方案</button>
+        <div id="e_error" class="error-msg"></div>
+
+        <div id="e_result" class="result-box res-orange"></div>
+    </div>
+
+    <div id="tab-guide" class="tab-content">
+        <h2 style="color:var(--tertiary-color); margin-top:0;">单位速查指南</h2>
+        <table>
+            <thead><tr><th width="30%">如果我有</th><th width="40%">换算公式</th><th width="30%">等于</th></tr></thead>
+            <tbody>
+                <tr><td><strong>1 %</strong></td><td>1g / 100mL</td><td><strong>10 g/L (10000 mg/L)</strong></td></tr>
+                <tr><td><strong>1 mg/L</strong></td><td>1mg / 1L</td><td><strong>1 ppm</strong></td></tr>
+                <tr><td><strong>1 M</strong></td><td>1 mol / L</td><td><strong>1000 mM</strong></td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    // === 通用格式化 ===
+    function formatVol(liters) {
+        if (liters === 0) return "0";
+        if (liters < 1e-6) return (liters * 1e9).toFixed(2) + " nL";
+        if (liters < 1e-3) return (liters * 1e6).toFixed(2) + " µL";
+        if (liters < 1) return (liters * 1e3).toFixed(2) + " mL";
+        return liters.toFixed(4) + " L";
+    }
+
+    function formatMass(grams) {
+        if (grams === 0) return "0";
+        if (grams < 1e-3) return (grams * 1e6).toFixed(2) + " µg";
+        if (grams < 1) return (grams * 1e3).toFixed(2) + " mg";
+        if (grams > 1000) return (grams / 1000).toFixed(4) + " kg";
+        return grams.toFixed(4) + " g";
+    }
+
+    function switchTab(tabName) {
+        document.querySelectorAll('.tab-content, .tab-btn').forEach(function(el) { el.classList.remove('active'); });
+        document.getElementById('tab-' + tabName).classList.add('active');
+        document.querySelector('.tab-btn[data-target="' + tabName + '"]').classList.add('active');
+    }
+
+    function showErr(id, msg) {
+        var el = document.getElementById(id);
+        el.innerHTML = msg;
+        el.style.display = 'block';
+    }
+
+    // === 稀释逻辑 ===
+    function calcDilution() {
+        var err = document.getElementById('l_error');
+        var res = document.getElementById('l_result');
+        err.style.display = 'none'; res.style.display = 'none';
+
+        var sC = parseFloat(document.getElementById('l_stockConc').value);
+        var sU = document.getElementById('l_stockUnit').value;
+        var tV = parseFloat(document.getElementById('l_targetVol').value);
+        var tVF = parseFloat(document.getElementById('l_targetVolUnit').value);
+        var tC = parseFloat(document.getElementById('l_targetConc').value);
+        var tU = document.getElementById('l_targetUnit').value;
+
+        if (isNaN(sC) || isNaN(tV) || isNaN(tC)) return showErr('l_error', '请填写完整数据');
+
+        var isMolar = function(u) { return ['M', 'mM'].indexOf(u) !== -1; };
+        if (isMolar(sU) !== isMolar(tU) && sU !== 'X' && tU !== 'X') {
+            return showErr('l_error', '单位不兼容，请统一使用摩尔浓度或质量浓度');
+        }
+
+        var factors = { 'M': 1, 'mM': 1e-3, 'mg/L': 1, '%': 10000, 'X': 1 };
+        var c1 = sC * factors[sU];
+        var c2 = tC * factors[tU];
+        var v2 = tV * tVF;
+
+        if (c2 > c1) return showErr('l_error', '目标浓度不能高于原液浓度（无法稀释）');
+
+        var v1 = (c2 * v2) / c1;
+        document.getElementById('res_v1').innerText = formatVol(v1);
+        document.getElementById('res_solvent').innerText = formatVol(v2 - v1);
+        res.style.display = 'block';
+    }
+
+    // === 固体逻辑 ===
+    function checkMW() {
+        var unit = document.getElementById('s_concUnit').value;
+        document.getElementById('mw_group').style.display = ['M', 'mM'].indexOf(unit) !== -1 ? 'block' : 'none';
+    }
+
+    function calcSolid() {
+        var err = document.getElementById('s_error');
+        var res = document.getElementById('s_result');
+        err.style.display = 'none'; res.style.display = 'none';
+
+        var conc = parseFloat(document.getElementById('s_conc').value);
+        var unit = document.getElementById('s_concUnit').value;
+        var vol = parseFloat(document.getElementById('s_vol').value);
+        var volF = parseFloat(document.getElementById('s_volUnit').value);
+        var mw = parseFloat(document.getElementById('s_mw').value);
+
+        if (isNaN(conc) || isNaN(vol)) return showErr('s_error', '请填写浓度和体积');
+
+        var volL = vol * volF;
+        var mass = 0;
+
+        if (unit === 'M' || unit === 'mM') {
+            if (isNaN(mw)) return showErr('s_error', '摩尔浓度必须填写分子量');
+            var molarity = (unit === 'M') ? conc : conc / 1000;
+            mass = molarity * volL * mw;
+        } else if (unit === 'mg/L') {
+            mass = (conc * volL) / 1000;
+        } else if (unit === '%') {
+            mass = (conc * 10) * volL;
+        }
+
+        document.getElementById('res_mass').innerText = formatMass(mass);
+        document.getElementById('res_totalVol').innerText = vol + ' ' + document.getElementById('s_volUnit').options[document.getElementById('s_volUnit').selectedIndex].text;
+        res.style.display = 'block';
+    }
+
+    // === 元素逻辑 ===
+    function checkCustomElem() {
+        var val = document.getElementById('e_element').value;
+        document.getElementById('e_aw_custom').style.display = (val === 'custom') ? 'block' : 'none';
+    }
+
+    function toggleESource() {
+        var isLiquid = document.querySelector('input[name="e_source"]:checked').value === 'liquid';
+        document.getElementById('e_liquid_panel').style.display = isLiquid ? 'block' : 'none';
+    }
+
+    function getElemMassMg(conc, unit, volL) {
+        if (unit === 'mg/L') return conc * volL;
+        if (unit === 'g/L') return conc * 1000 * volL;
+        if (unit === 'ug/L') return (conc / 1000) * volL;
+        return 0;
+    }
+
+    function getCompStockConcMgL(conc, unit, mw) {
+        if (unit === 'mg/L') return conc;
+        if (unit === 'g/L') return conc * 1000;
+        if (unit === 'M') return conc * mw * 1000;
+        if (unit === 'mM') return conc * mw;
+        return 0;
+    }
+
+    function calcElement() {
+        var err = document.getElementById('e_error');
+        var resBox = document.getElementById('e_result');
+        err.style.display = 'none'; resBox.style.display = 'none';
+
+        var eSelect = document.getElementById('e_element').value;
+        var aw = eSelect === 'custom' ? parseFloat(document.getElementById('e_aw_custom').value) : parseFloat(eSelect);
+        var tConc = parseFloat(document.getElementById('e_targetConc').value);
+        var tUnit = document.getElementById('e_targetUnit').value;
+        var vol = parseFloat(document.getElementById('e_vol').value);
+        var volF = parseFloat(document.getElementById('e_volUnit').value);
+        var mw = parseFloat(document.getElementById('e_mw').value);
+        var isLiquid = document.querySelector('input[name="e_source"]:checked').value === 'liquid';
+
+        if (!aw || isNaN(tConc) || isNaN(vol) || isNaN(mw)) {
+            return showErr('e_error', '请填写完整：原子量、浓度、体积和分子量');
+        }
+
+        var volL = vol * volF;
+        var targetElemMg = getElemMassMg(tConc, tUnit, volL);
+        var targetCompMg = targetElemMg * (mw / aw);
+        var targetCompGrams = targetCompMg / 1000;
+        var volText = vol + ' ' + document.getElementById('e_volUnit').options[document.getElementById('e_volUnit').selectedIndex].text;
+
+        if (!isLiquid) {
+            resBox.innerHTML =
+                '<div class="result-row"><span>称取化合物干粉:</span><span class="highlight">' + formatMass(targetCompGrams) + '</span></div>' +
+                '<div class="result-row"><span>加溶剂:</span><span class="highlight">定容至 ' + volText + '</span></div>';
+            resBox.style.display = 'block';
+        } else {
+            var sConc = parseFloat(document.getElementById('e_stockConc').value);
+            var sUnit = document.getElementById('e_stockUnit').value;
+
+            if (isNaN(sConc)) return showErr('e_error', '请填写原液浓度');
+
+            var stockCompMgL = getCompStockConcMgL(sConc, sUnit, mw);
+            var stockVolL = targetCompMg / stockCompMgL;
+
+            if (stockVolL > volL) {
+                return showErr('e_error', '错误：原液浓度过低！<br>为达到目标浓度，需要加入 ' + formatVol(stockVolL) + ' 原液，这已经超过了目标总体积 ' + volText + '。请使用更高浓度的原液。');
+            }
+
+            var solventVolL = volL - stockVolL;
+
+            resBox.innerHTML =
+                '<div style="font-size:0.85rem; color:#9a3412; margin-bottom:8px; border-bottom:1px solid #fed7aa; padding-bottom:4px;">' +
+                '原液中含目标元素实际浓度: ' + formatMass(stockCompMgL * (aw/mw) / 1000) + '/L</div>' +
+                '<div class="result-row"><span>取原液:</span><span class="highlight">' + formatVol(stockVolL) + '</span></div>' +
+                '<div class="result-row"><span>加溶剂:</span><span class="highlight">' + formatVol(solventVolL) + '</span></div>';
+            resBox.style.display = 'block';
+        }
+    }
+</script>
+</body>
+</html>
